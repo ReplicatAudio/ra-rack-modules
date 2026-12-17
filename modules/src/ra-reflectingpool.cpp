@@ -792,35 +792,35 @@ struct RaReflectingPoolWidget : ModuleWidget {
 
         // Row 1 (y=128): CV In, Passthrough, Run Trig, Run Btn, Track Sel, Position CV
         addInput(createInputCentered<RaPort>(Vec(xCol[0], 128), module, RaReflectingPoolModule::CV_INPUT));
-        addParam(createParamCentered<RaSwitch2>(Vec(xCol[1], 128), module, RaReflectingPoolModule::PASSTHROUGH_PARAM));
-        addInput(createInputCentered<RaPort>(Vec(xCol[2], 128), module, RaReflectingPoolModule::RUN_INPUT));
-        addParam(createLightParamCentered<VCVLightBezel<PurpleLight>>(Vec(xCol[3], 128), module, RaReflectingPoolModule::RUN_PARAM, RaReflectingPoolModule::RUN_LIGHT));
-        addParam(createParamCentered<RaButton>(Vec(xCol[4], 128), module, RaReflectingPoolModule::TRACK_SELECT_PARAM));
-        addInput(createInputCentered<RaPort>(Vec(xCol[5], 128), module, RaReflectingPoolModule::POSITION_INPUT));
+        addInput(createInputCentered<RaPort>(Vec(xCol[1], 128), module, RaReflectingPoolModule::RUN_INPUT));
+        addInput(createInputCentered<RaPort>(Vec(xCol[2], 128), module, RaReflectingPoolModule::POSITION_INPUT));
+        addParam(createParamCentered<RaSwitch2>(Vec(xCol[3], 128), module, RaReflectingPoolModule::PASSTHROUGH_PARAM));
+        addParam(createLightParamCentered<VCVLightBezel<PurpleLight>>(Vec(xCol[4], 128), module, RaReflectingPoolModule::RUN_PARAM, RaReflectingPoolModule::RUN_LIGHT));
+        addParam(createParamCentered<RaButton>(Vec(xCol[5], 128), module, RaReflectingPoolModule::TRACK_SELECT_PARAM));
 
         // Row 2 (y=170): Write, Write Trig, Rest, Rest Trig, Reset, Reset Trig
-        addParam(createParamCentered<RaButton>(Vec(xCol[0], 170), module, RaReflectingPoolModule::WRITE_PARAM));
-        addInput(createInputCentered<RaPort>(Vec(xCol[1], 170), module, RaReflectingPoolModule::WRITE_TRIG_INPUT));
-        addParam(createParamCentered<RaButton>(Vec(xCol[2], 170), module, RaReflectingPoolModule::REST_PARAM));
-        addInput(createInputCentered<RaPort>(Vec(xCol[3], 170), module, RaReflectingPoolModule::REST_TRIG_INPUT));
-        addParam(createParamCentered<RaButton>(Vec(xCol[4], 170), module, RaReflectingPoolModule::RESET_PARAM));
-        addInput(createInputCentered<RaPort>(Vec(xCol[5], 170), module, RaReflectingPoolModule::RESET_TRIG_INPUT));
+        addInput(createInputCentered<RaPort>(Vec(xCol[0], 170), module, RaReflectingPoolModule::WRITE_TRIG_INPUT));
+        addInput(createInputCentered<RaPort>(Vec(xCol[1], 170), module, RaReflectingPoolModule::REST_TRIG_INPUT));
+        addInput(createInputCentered<RaPort>(Vec(xCol[2], 170), module, RaReflectingPoolModule::RESET_TRIG_INPUT));
+        addParam(createParamCentered<RaButton>(Vec(xCol[3], 170), module, RaReflectingPoolModule::WRITE_PARAM));
+        addParam(createParamCentered<RaButton>(Vec(xCol[4], 170), module, RaReflectingPoolModule::REST_PARAM));
+        addParam(createParamCentered<RaButton>(Vec(xCol[5], 170), module, RaReflectingPoolModule::RESET_PARAM));
 
         // Row 3 (y=212): Prev, Prev Trig, Next, Next Trig, Clear, Clear Trig
-        addParam(createLightParamCentered<VCVLightBezel<PurpleLight>>(Vec(xCol[0], 212), module, RaReflectingPoolModule::STEP_PREV_PARAM, RaReflectingPoolModule::STEP_PREV_LIGHT_R));
-        addInput(createInputCentered<RaPort>(Vec(xCol[1], 212), module, RaReflectingPoolModule::STEP_PREV_TRIG_INPUT));
-        addParam(createLightParamCentered<VCVLightBezel<PurpleLight>>(Vec(xCol[2], 212), module, RaReflectingPoolModule::STEP_NEXT_PARAM, RaReflectingPoolModule::STEP_NEXT_LIGHT_R));
-        addInput(createInputCentered<RaPort>(Vec(xCol[3], 212), module, RaReflectingPoolModule::STEP_NEXT_TRIG_INPUT));
-        addParam(createParamCentered<RaButton>(Vec(xCol[4], 212), module, RaReflectingPoolModule::CLEAR_PARAM));
-        addInput(createInputCentered<RaPort>(Vec(xCol[5], 212), module, RaReflectingPoolModule::CLEAR_TRIG_INPUT));
+        addInput(createInputCentered<RaPort>(Vec(xCol[0], 212), module, RaReflectingPoolModule::STEP_PREV_TRIG_INPUT));
+        addInput(createInputCentered<RaPort>(Vec(xCol[1], 212), module, RaReflectingPoolModule::STEP_NEXT_TRIG_INPUT));
+        addInput(createInputCentered<RaPort>(Vec(xCol[2], 212), module, RaReflectingPoolModule::CLEAR_TRIG_INPUT));
+        addParam(createLightParamCentered<VCVLightBezel<PurpleLight>>(Vec(xCol[3], 212), module, RaReflectingPoolModule::STEP_PREV_PARAM, RaReflectingPoolModule::STEP_PREV_LIGHT_R));
+        addParam(createLightParamCentered<VCVLightBezel<PurpleLight>>(Vec(xCol[4], 212), module, RaReflectingPoolModule::STEP_NEXT_PARAM, RaReflectingPoolModule::STEP_NEXT_LIGHT_R));
+        addParam(createParamCentered<RaButton>(Vec(xCol[5], 212), module, RaReflectingPoolModule::CLEAR_PARAM));
 
         // Row 4 (y=254): Seq Prev, Seq Prev Trig, Seq Next, Seq Next Trig, Seq Reset, Seq Reset Trig
-        addParam(createLightParamCentered<VCVLightBezel<PurpleLight>>(Vec(xCol[0], 254), module, RaReflectingPoolModule::SEQ_PREV_PARAM, RaReflectingPoolModule::SEQ_PREV_LIGHT_R));
-        addInput(createInputCentered<RaPort>(Vec(xCol[1], 254), module, RaReflectingPoolModule::SEQ_PREV_TRIG_INPUT));
-        addParam(createLightParamCentered<VCVLightBezel<PurpleLight>>(Vec(xCol[2], 254), module, RaReflectingPoolModule::SEQ_NEXT_PARAM, RaReflectingPoolModule::SEQ_NEXT_LIGHT_R));
-        addInput(createInputCentered<RaPort>(Vec(xCol[3], 254), module, RaReflectingPoolModule::SEQ_NEXT_TRIG_INPUT));
-        addParam(createLightParamCentered<VCVLightBezel<PurpleLight>>(Vec(xCol[4], 254), module, RaReflectingPoolModule::SEQ_RESET_PARAM, RaReflectingPoolModule::SEQ_RESET_LIGHT_R));
-        addInput(createInputCentered<RaPort>(Vec(xCol[5], 254), module, RaReflectingPoolModule::SEQ_RESET_TRIG_INPUT));
+        addInput(createInputCentered<RaPort>(Vec(xCol[0], 254), module, RaReflectingPoolModule::SEQ_PREV_TRIG_INPUT));
+        addInput(createInputCentered<RaPort>(Vec(xCol[1], 254), module, RaReflectingPoolModule::SEQ_NEXT_TRIG_INPUT));
+        addInput(createInputCentered<RaPort>(Vec(xCol[2], 254), module, RaReflectingPoolModule::SEQ_RESET_TRIG_INPUT));
+        addParam(createLightParamCentered<VCVLightBezel<PurpleLight>>(Vec(xCol[3], 254), module, RaReflectingPoolModule::SEQ_PREV_PARAM, RaReflectingPoolModule::SEQ_PREV_LIGHT_R));
+        addParam(createLightParamCentered<VCVLightBezel<PurpleLight>>(Vec(xCol[4], 254), module, RaReflectingPoolModule::SEQ_NEXT_PARAM, RaReflectingPoolModule::SEQ_NEXT_LIGHT_R));
+        addParam(createLightParamCentered<VCVLightBezel<PurpleLight>>(Vec(xCol[5], 254), module, RaReflectingPoolModule::SEQ_RESET_PARAM, RaReflectingPoolModule::SEQ_RESET_LIGHT_R));
 
         // Screen Mode, Song Mode, Sequences, Repeats, Bmode
         addParam(createParamCentered<RaButton>(Vec(32, 295), module, RaReflectingPoolModule::SCREEN_MODE_PARAM));
