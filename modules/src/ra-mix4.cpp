@@ -224,8 +224,8 @@ struct RaMix4Module : Module {
             outL = clamp(mono * masterGain, -10.f, 10.f);
             outR = 0.f;
         } else {
-            outL = clamp((left * ma + right * mb) * masterGain, -10.f, 10.f);
-            outR = clamp((left * mb + right * ma) * masterGain, -10.f, 10.f);
+            outL = clamp(left * ma * masterGain, -10.f, 10.f);
+            outR = clamp(right * mb * masterGain, -10.f, 10.f);
         }
         outputs[OUT_L].setVoltage(outL);
         outputs[OUT_R].setVoltage(outR);
