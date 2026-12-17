@@ -135,9 +135,14 @@ struct RaAdsrModule : Module {
 	}
 
 	void process(const ProcessArgs& args) override {
-		channels = std::max(1, inputs[GATE_INPUT].getChannels());
-
 		positionConnected = inputs[POSITION_INPUT].isConnected();
+		if (positionConnected) {
+			channels = std::max(1, inputs[POSITION_INPUT].getChannels());
+		} else {
+			channels = std::max(1, inputs[GATE_INPUT].getChannels());
+			channels = std::max(channels, inputs[TRIGGER_INPUT].getChannels());
+			channels = std::max(channels, inputs[RETRIG_INPUT].getChannels());
+		}
 		positionCv = inputs[POSITION_INPUT].getVoltage() / 10.f;
 
 		if (cvDivider.process()) {
@@ -183,7 +188,7 @@ struct RaAdsrModule : Module {
 			if (positionConnected) {
 				float_4 pos = inputs[POSITION_INPUT].getPolyVoltageSimd<float_4>(c) / 10.f;
 				pos = simd::clamp(pos, 0.f, 1.f);
-				float_4 result;
+				float_4 result = float_4::zero();
 				for (int j = 0; j < 4 && (c + j) < channels; j++) {
 					result[j] = computeEnvelope(pos[j], attProp[c / 4][j], decProp[c / 4][j], relProp[c / 4][j], sustain[c / 4][j]);
 				}
@@ -504,19 +509,19 @@ struct RaAdsrWidget : ModuleWidget {
 		addParam(createParamCentered<RaKnobTrim>(mm2px(Vec(17.441, 80.63)), module, RaAdsrModule::DECAY_CV_PARAM));
 		addParam(createParamCentered<RaKnobTrim>(mm2px(Vec(28.279, 80.603)), module, RaAdsrModule::SUSTAIN_CV_PARAM));
 		addParam(createParamCentered<RaKnobTrim>(mm2px(Vec(39.119, 80.603)), module, RaAdsrModule::RELEASE_CV_PARAM));
-		addParam(createLightParamCentered<VCVLightBezel<WhiteLight>>(mm2px(Vec(22.86, 45.0)), module, RaAdsrModule::PUSH_PARAM, RaAdsrModule::PUSH_LIGHT));
+		addParam(createLightParamCentered<VCVLightBezel<WhiteLight>>(mm2px(Vec(22.86, 43.0)), module, RaAdsrModule::PUSH_PARAM, RaAdsrModule::PUSH_LIGHT));
 
 		addInput(createInputCentered<RaPort>(mm2px(Vec(6.604, 96.882)), module, RaAdsrModule::ATTACK_INPUT));
 		addInput(createInputCentered<RaPort>(mm2px(Vec(17.441, 96.859)), module, RaAdsrModule::DECAY_INPUT));
 		addInput(createInputCentered<RaPort>(mm2px(Vec(28.279, 96.886)), module, RaAdsrModule::SUSTAIN_INPUT));
 		addInput(createInputCentered<RaPort>(mm2px(Vec(39.119, 96.89)), module, RaAdsrModule::RELEASE_INPUT));
-		addInput(createInputCentered<RaPort>(mm2px(Vec(6.604, 113.115)), module, RaAdsrModule::GATE_INPUT));
-		addInput(createInputCentered<RaPort>(mm2px(Vec(17.441, 113.115)), module, RaAdsrModule::RETRIG_INPUT));
-		addInput(createInputCentered<RaPort>(mm2px(Vec(28.279, 113.115)), module, RaAdsrModule::TRIGGER_INPUT));
-		addInput(createInputCentered<RaPort>(mm2px(Vec(39.116, 113.115)), module, RaAdsrModule::POSITION_INPUT));
+		addInput(createInputCentered<RaPort>(mm2px(Vec(6.604, 109.115)), module, RaAdsrModule::GATE_INPUT));
+		addInput(createInputCentered<RaPort>(mm2px(Vec(17.441, 109.115)), module, RaAdsrModule::RETRIG_INPUT));
+		addInput(createInputCentered<RaPort>(mm2px(Vec(28.279, 109.115)), module, RaAdsrModule::TRIGGER_INPUT));
+		addInput(createInputCentered<RaPort>(mm2px(Vec(39.116, 109.115)), module, RaAdsrModule::POSITION_INPUT));
 
-		addOutput(createOutputCentered<RaPort>(mm2px(Vec(17.441, 124.5)), module, RaAdsrModule::ENVELOPE_OUTPUT));
-		addOutput(createOutputCentered<RaPort>(mm2px(Vec(28.279, 124.5)), module, RaAdsrModule::EOC_OUTPUT));
+		addOutput(createOutputCentered<RaPort>(mm2px(Vec(17.441, 120.5)), module, RaAdsrModule::ENVELOPE_OUTPUT));
+		addOutput(createOutputCentered<RaPort>(mm2px(Vec(28.279, 120.5)), module, RaAdsrModule::EOC_OUTPUT));
 
 		RaAdsrDisplay* display = createWidget<RaAdsrDisplay>(mm2px(Vec(0.0, 13.039)));
 		display->box.size = mm2px(Vec(45.72, 21.219));
